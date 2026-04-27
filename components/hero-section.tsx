@@ -13,10 +13,10 @@ const productImages = [
 ]
 
 const avatars = [
-  { name: "John Doe", color: "from-amber-400 to-orange-500" },
-  { name: "Robert Johnson", color: "from-blue-400 to-indigo-500" },
-  { name: "Jane Smith", color: "from-rose-400 to-pink-500" },
-  { name: "Emily Davis", color: "from-emerald-400 to-teal-500" },
+  { name: "John Doe", img: "https://i.pravatar.cc/36?img=11" },
+  { name: "Robert Johnson", img: "https://i.pravatar.cc/36?img=12" },
+  { name: "Jane Smith", img: "https://i.pravatar.cc/36?img=5" },
+  { name: "Emily Davis", img: "https://i.pravatar.cc/36?img=9" },
 ]
 
 export default function HeroSection() {
@@ -24,16 +24,16 @@ export default function HeroSection() {
     <section className="relative overflow-hidden px-4 pb-8 pt-8 md:px-6">
       <div className="container mx-auto max-w-6xl">
         {/* Trust badges */}
-        <div className="mb-8 flex flex-col items-center justify-center">
+        <div className="mb-8 flex flex-col items-center justify-center animate-fade-in">
           <div className="flex items-center gap-3">
             <div className="flex -space-x-2">
               {avatars.map((avatar, index) => (
                 <div 
                   key={index}
-                  className={`h-9 w-9 overflow-hidden rounded-full border-2 border-white bg-gradient-to-br ${avatar.color}`}
+                  className="h-9 w-9 overflow-hidden rounded-full border-2 border-white"
                 >
                   <Image
-                    src={`https://i.pravatar.cc/36?img=${index + 10}`}
+                    src={avatar.img}
                     alt={avatar.name}
                     width={36}
                     height={36}
@@ -41,9 +41,9 @@ export default function HeroSection() {
                   />
                 </div>
               ))}
-              {/* 3k+ badge */}
-              <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#3D4F27] text-[10px] font-semibold text-white">
-                3k+
+              {/* 5k+ badge */}
+              <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#3D4F27] text-[9px] font-semibold text-white">
+                5k+
               </div>
             </div>
             <span className="text-sm text-[#6b6b6b]">Trusted by thousands of healthy families</span>
@@ -51,7 +51,7 @@ export default function HeroSection() {
         </div>
 
         {/* Headline */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-3xl text-center animate-fade-in" style={{ animationDelay: "0.1s" }}>
           <h1 className="mb-6 font-serif text-5xl leading-[1.1] tracking-tight text-[#1a1a1a] md:text-6xl lg:text-7xl text-balance">
             The Safest Way to Shop for Groceries
           </h1>
@@ -61,7 +61,7 @@ export default function HeroSection() {
           
           {/* CTA */}
           <div className="flex justify-center">
-            <Button className="rounded-full bg-[#3D4F27] px-6 py-6 text-sm font-medium text-white hover:bg-[#2C3A1C]">
+            <Button className="rounded-full bg-[#3D4F27] px-6 py-6 text-sm font-medium text-white hover:bg-[#2C3A1C] transition-all duration-300 hover:scale-105">
               <Apple className="mr-2 h-4 w-4" />
               Download for iOS
             </Button>
@@ -69,7 +69,7 @@ export default function HeroSection() {
         </div>
 
         {/* Phone Mockup with Product Carousel */}
-        <div className="relative mx-auto mt-12 max-w-6xl">
+        <div className="relative mx-auto mt-12 max-w-6xl animate-fade-in" style={{ animationDelay: "0.2s" }}>
           {/* Background product images - animated carousel */}
           <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
             <div className="flex w-[200%] animate-slide-products items-center justify-center gap-6 px-4">
@@ -77,7 +77,7 @@ export default function HeroSection() {
               {[...productImages, ...productImages].map((product, index) => (
                 <div 
                   key={index}
-                  className={`flex-shrink-0 transition-opacity ${index === 2 || index === 7 ? 'opacity-0 w-80' : 'opacity-40'}`}
+                  className={`flex-shrink-0 transition-all duration-500 ${index === 2 || index === 7 ? 'opacity-0 w-80' : 'opacity-30 hover:opacity-50'}`}
                 >
                   {index !== 2 && index !== 7 && (
                     <img 
@@ -93,7 +93,7 @@ export default function HeroSection() {
 
           <div className="relative flex items-center justify-center py-8">
             {/* Phone */}
-            <div className="relative z-10 mx-4 w-72 md:w-80">
+            <div className="relative z-10 mx-4 w-72 md:w-80 transform hover:scale-[1.02] transition-transform duration-500">
               {/* Phone frame */}
               <div className="rounded-[2.5rem] bg-white p-2 shadow-2xl">
                 <div className="rounded-[2rem] bg-[#F8F8F6] px-4 pb-4 pt-2">
@@ -110,7 +110,7 @@ export default function HeroSection() {
                           key={index}
                           src={product.src}
                           alt={product.alt}
-                          className={`flex-shrink-0 rounded-lg object-cover ${
+                          className={`flex-shrink-0 rounded-lg object-cover transition-all duration-300 ${
                             index === 2 || index === 7 
                               ? 'h-20 w-16 shadow-md' 
                               : index === 1 || index === 3 || index === 6 || index === 8
@@ -145,8 +145,8 @@ export default function HeroSection() {
                             <span className="text-[10px] text-green-600">Excellent</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Heart className="h-4 w-4 text-gray-300" />
-                            <Share2 className="h-4 w-4 text-gray-300" />
+                            <Heart className="h-4 w-4 text-gray-300 hover:text-red-400 cursor-pointer transition-colors" />
+                            <Share2 className="h-4 w-4 text-gray-300 hover:text-[#3D4F27] cursor-pointer transition-colors" />
                           </div>
                         </div>
                       </div>

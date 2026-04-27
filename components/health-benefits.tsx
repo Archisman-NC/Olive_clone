@@ -2,8 +2,10 @@
 
 import { Apple, CheckCircle2, XCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
+import { useEffect, useRef, useState } from "react"
 
-const positiveIngredients1 = [
+const positiveIngredients = [
   "Cholesterol-Free",
   "High Fibre",
   "No MSG",
@@ -11,17 +13,12 @@ const positiveIngredients1 = [
   "Low PFAS",
   "Plant-Based",
   "Gluten-Free",
-]
-
-const positiveIngredients2 = [
   "100% Whole Grain",
-  "Cholesterol-Free",
-  "Gluten-Free",
   "Non-GMO",
   "Rich in Antioxidants",
 ]
 
-const negativeIngredients1 = [
+const negativeIngredients = [
   "Artificial Colors",
   "Sodium Nitrite",
   "TBHQ",
@@ -29,9 +26,6 @@ const negativeIngredients1 = [
   "Potassium Sorbate",
   "BHA",
   "Carrageenan",
-]
-
-const negativeIngredients2 = [
   "Potassium Bromate",
   "Aspartame",
   "Saccharin",
@@ -41,11 +35,35 @@ const negativeIngredients2 = [
 ]
 
 export default function HealthBenefits() {
+  const [isVisible, setIsVisible] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="bg-[#3D4F27] px-4 py-20 md:px-6">
+    <section ref={sectionRef} className="bg-[#3D4F27] px-4 py-20 md:py-28 md:px-6">
       <div className="container mx-auto max-w-7xl">
         {/* Section header */}
-        <div className="mb-16 grid items-center gap-8 lg:grid-cols-2">
+        <div 
+          className={`mb-16 grid items-center gap-8 lg:grid-cols-2 transition-all duration-700 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
           <h2 className="font-serif text-4xl text-white md:text-5xl lg:text-6xl text-balance">
             Health Benefits of Using Olive
           </h2>
@@ -53,7 +71,7 @@ export default function HealthBenefits() {
             <p className="mb-6 text-lg text-white/80 leading-relaxed">
               Olive proactively flags harmful ingredients and offers personalized recommendations, empowering you to make better choices for your family&apos;s health.
             </p>
-            <Button variant="outline" className="rounded-full border-white bg-transparent px-8 py-6 text-white hover:bg-white hover:text-[#3D4F27]">
+            <Button variant="outline" className="rounded-full border-white bg-transparent px-8 py-6 text-white hover:bg-white hover:text-[#3D4F27] transition-all duration-300 hover:scale-105">
               <Apple className="mr-2 h-5 w-5" />
               Download for iOS
             </Button>
@@ -63,7 +81,11 @@ export default function HealthBenefits() {
         {/* Feature cards */}
         <div className="space-y-6">
           {/* Card 1 - Nutritional Clarity */}
-          <div className="grid overflow-hidden rounded-3xl bg-white lg:grid-cols-2">
+          <div 
+            className={`grid overflow-hidden rounded-3xl bg-white lg:grid-cols-2 transition-all duration-700 delay-100 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+            }`}
+          >
             <div className="p-8 lg:p-12">
               <h3 className="mb-8 font-serif text-3xl text-[#1a1a1a]">Achieve Nutritional Clarity</h3>
               <ul className="space-y-5">
@@ -87,28 +109,20 @@ export default function HealthBenefits() {
                 </li>
               </ul>
             </div>
-            <div className="relative bg-[#F5F5F0] p-8 flex flex-col items-center justify-center">
-              {/* Product images */}
-              <div className="mb-6 flex items-end justify-center gap-3">
-                <img 
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-GttsA8s28LCvWuLrsFKuWTrAC0pGDH.png" 
-                  alt="S.Pellegrino"
-                  className="h-24 w-auto rounded-xl object-cover shadow-md"
-                />
-                <img 
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-nL3qYPY0YzMNtWDqBrca2EKFAjw67U.png" 
-                  alt="Straus Ice Cream"
-                  className="h-32 w-auto rounded-xl object-cover shadow-lg"
-                />
-                <img 
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-vHHCSdTU47U4rG9oW9IgXdsO7V8Pyo.png" 
-                  alt="Good Crisp"
-                  className="h-24 w-auto rounded-xl object-cover shadow-md"
+            <div className="relative bg-[#F5F5F0] p-8 flex flex-col items-center justify-center overflow-hidden">
+              {/* Real product images from grocery store */}
+              <div className="relative flex items-center justify-center">
+                <Image
+                  src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=400&h=300&fit=crop"
+                  alt="Person holding grocery products"
+                  width={400}
+                  height={300}
+                  className="rounded-2xl object-cover shadow-lg hover:scale-105 transition-transform duration-500"
                 />
               </div>
               
-              {/* Product rating card */}
-              <div className="mx-auto max-w-xs rounded-xl bg-white p-4 shadow-lg">
+              {/* Product rating card overlay */}
+              <div className="absolute bottom-8 left-1/2 -translate-x-1/2 mx-auto max-w-xs rounded-xl bg-white p-4 shadow-lg animate-fade-in-up">
                 <div className="flex items-center gap-3">
                   <img 
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-nL3qYPY0YzMNtWDqBrca2EKFAjw67U.png" 
@@ -118,31 +132,23 @@ export default function HealthBenefits() {
                   <div>
                     <h4 className="font-semibold text-[#1a1a1a]">Straus Ice Cream</h4>
                     <div className="flex items-center gap-2">
-                      <div className="h-2.5 w-2.5 rounded-full bg-green-500" />
+                      <div className="h-2.5 w-2.5 rounded-full bg-green-500 animate-pulse" />
                       <span className="text-2xl font-bold text-[#1a1a1a]">62</span>
                       <span className="text-sm text-[#6b6b6b]">/100</span>
-                      <span className="text-sm text-green-600">Excellent</span>
+                      <span className="text-sm text-green-600">Good</span>
                     </div>
                   </div>
-                </div>
-              </div>
-
-              {/* Positives/Negatives labels */}
-              <div className="mt-4 flex justify-center gap-8">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-green-600" />
-                  <span className="text-sm font-medium text-[#1a1a1a]">Positives</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <XCircle className="h-4 w-4 text-red-600" />
-                  <span className="text-sm font-medium text-[#1a1a1a]">Negatives</span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Card 2 - Proactive Ingredient Filtering */}
-          <div className="grid overflow-hidden rounded-3xl bg-white lg:grid-cols-2">
+          <div 
+            className={`grid overflow-hidden rounded-3xl bg-white lg:grid-cols-2 transition-all duration-700 delay-200 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+            }`}
+          >
             <div className="p-8 lg:p-12">
               <h3 className="mb-8 font-serif text-3xl text-[#1a1a1a]">Proactive Ingredient Filtering</h3>
               <ul className="space-y-5">
@@ -167,103 +173,51 @@ export default function HealthBenefits() {
               </ul>
             </div>
             <div className="relative overflow-hidden bg-gradient-to-br from-pink-100 via-pink-50 to-pink-100 p-8">
-              {/* Animated scrolling ingredient tags */}
+              {/* Animated floating ingredient tags */}
               <div className="relative h-80 overflow-hidden">
-                {/* Row 1 - Positive (scrolling right) */}
-                <div className="absolute left-0 right-0 top-0 overflow-hidden">
-                  <div className="flex animate-scroll-right gap-3 whitespace-nowrap">
-                    {[...positiveIngredients1, ...positiveIngredients1, ...positiveIngredients1].map((ingredient, i) => (
-                      <div
-                        key={i}
-                        className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-green-100/80 px-3 py-1.5 text-xs font-medium text-green-800"
-                      >
-                        <CheckCircle2 className="h-3 w-3" />
-                        {ingredient}
-                      </div>
-                    ))}
+                {/* Positive tags - floating animation */}
+                {positiveIngredients.map((ingredient, i) => (
+                  <div
+                    key={`pos-${i}`}
+                    className="absolute inline-flex items-center gap-1.5 rounded-full bg-green-100/90 px-3 py-1.5 text-xs font-medium text-green-800 animate-float backdrop-blur-sm"
+                    style={{
+                      top: `${(i * 30) % 80}%`,
+                      left: `${(i * 25 + 5) % 90}%`,
+                      animationDelay: `${i * 0.3}s`,
+                      animationDuration: `${3 + (i % 3)}s`,
+                    }}
+                  >
+                    <CheckCircle2 className="h-3 w-3" />
+                    {ingredient}
                   </div>
-                </div>
+                ))}
                 
-                {/* Row 2 - Positive (scrolling left) */}
-                <div className="absolute left-0 right-0 top-10 overflow-hidden">
-                  <div className="flex animate-scroll-left gap-3 whitespace-nowrap">
-                    {[...positiveIngredients2, ...positiveIngredients2, ...positiveIngredients2, ...positiveIngredients2].map((ingredient, i) => (
-                      <div
-                        key={i}
-                        className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-green-100/80 px-3 py-1.5 text-xs font-medium text-green-800"
-                      >
-                        <CheckCircle2 className="h-3 w-3" />
-                        {ingredient}
-                      </div>
-                    ))}
+                {/* Negative tags - floating animation */}
+                {negativeIngredients.map((ingredient, i) => (
+                  <div
+                    key={`neg-${i}`}
+                    className="absolute inline-flex items-center gap-1.5 rounded-full bg-red-100/90 px-3 py-1.5 text-xs font-medium text-red-800 animate-float backdrop-blur-sm"
+                    style={{
+                      top: `${((i * 25) + 10) % 85}%`,
+                      left: `${((i * 30) + 15) % 85}%`,
+                      animationDelay: `${i * 0.2 + 0.5}s`,
+                      animationDuration: `${4 + (i % 2)}s`,
+                    }}
+                  >
+                    <XCircle className="h-3 w-3" />
+                    {ingredient}
                   </div>
-                </div>
-                
-                {/* Row 3 - Negative (scrolling right) */}
-                <div className="absolute left-0 right-0 top-24 overflow-hidden">
-                  <div className="flex animate-scroll-right-slow gap-3 whitespace-nowrap">
-                    {[...negativeIngredients1, ...negativeIngredients1, ...negativeIngredients1].map((ingredient, i) => (
-                      <div
-                        key={i}
-                        className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-red-100/80 px-3 py-1.5 text-xs font-medium text-red-800"
-                      >
-                        <XCircle className="h-3 w-3" />
-                        {ingredient}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                
-                {/* Row 4 - Negative (scrolling left) */}
-                <div className="absolute left-0 right-0 top-36 overflow-hidden">
-                  <div className="flex animate-scroll-left-slow gap-3 whitespace-nowrap">
-                    {[...negativeIngredients2, ...negativeIngredients2, ...negativeIngredients2, ...negativeIngredients2].map((ingredient, i) => (
-                      <div
-                        key={i}
-                        className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-red-100/80 px-3 py-1.5 text-xs font-medium text-red-800"
-                      >
-                        <XCircle className="h-3 w-3" />
-                        {ingredient}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                
-                {/* Row 5 - Negative (scrolling right) */}
-                <div className="absolute left-0 right-0 top-48 overflow-hidden">
-                  <div className="flex animate-scroll-right gap-3 whitespace-nowrap">
-                    {[...negativeIngredients1.slice(3), ...negativeIngredients2, ...negativeIngredients1.slice(3), ...negativeIngredients2].map((ingredient, i) => (
-                      <div
-                        key={i}
-                        className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-red-100/80 px-3 py-1.5 text-xs font-medium text-red-800"
-                      >
-                        <XCircle className="h-3 w-3" />
-                        {ingredient}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                
-                {/* Row 6 - Negative (scrolling left) */}
-                <div className="absolute left-0 right-0 top-60 overflow-hidden">
-                  <div className="flex animate-scroll-left gap-3 whitespace-nowrap">
-                    {[...negativeIngredients2, ...negativeIngredients1, ...negativeIngredients2, ...negativeIngredients1].map((ingredient, i) => (
-                      <div
-                        key={i}
-                        className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full bg-red-100/80 px-3 py-1.5 text-xs font-medium text-red-800"
-                      >
-                        <XCircle className="h-3 w-3" />
-                        {ingredient}
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
 
           {/* Card 3 - Real Health Outcomes */}
-          <div className="grid overflow-hidden rounded-3xl bg-white lg:grid-cols-2">
+          <div 
+            className={`grid overflow-hidden rounded-3xl bg-white lg:grid-cols-2 transition-all duration-700 delay-300 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+            }`}
+          >
             <div className="p-8 lg:p-12">
               <h3 className="mb-8 font-serif text-3xl text-[#1a1a1a]">Real Health Outcomes for Your Family</h3>
               <ul className="space-y-5">
@@ -293,12 +247,12 @@ export default function HealthBenefits() {
                   <img 
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-dsgNoqG2X1zNQ1xLyxOcXn2rQYdQYh.png" 
                     alt="Larabar"
-                    className="h-36 w-auto rounded-xl object-cover shadow-lg"
+                    className="h-36 w-auto rounded-xl object-cover shadow-lg transform hover:scale-105 hover:-rotate-2 transition-all duration-300"
                   />
                   <img 
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-msjeklyA92Rv4ZMPAHXzPdzUncau0D.png" 
                     alt="Dave's Bread"
-                    className="h-40 w-auto rounded-xl object-cover shadow-lg"
+                    className="h-40 w-auto rounded-xl object-cover shadow-lg transform hover:scale-105 hover:rotate-2 transition-all duration-300"
                   />
                 </div>
               </div>

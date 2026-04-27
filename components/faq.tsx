@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useRef, useState } from "react"
 import { Apple } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -37,22 +38,46 @@ const faqs = [
 ]
 
 export default function FAQ() {
+  const [isVisible, setIsVisible] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+        }
+      },
+      { threshold: 0.1 }
+    )
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="bg-[#FFF9E8] px-4 py-20 md:px-6">
+    <section ref={sectionRef} className="bg-[#FFF9E8] px-4 py-20 md:py-28 md:px-6">
       <div className="container mx-auto max-w-3xl">
         {/* Header */}
-        <div className="mb-12 flex flex-col items-center gap-4 text-center">
-          <div className="flex items-center gap-3">
+        <div 
+          className={`mb-12 flex flex-col items-center gap-4 text-center transition-all duration-700 ${
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          <div className="flex items-center gap-3 flex-wrap justify-center">
             <h2 className="font-serif text-4xl text-[#1a1a1a] md:text-5xl text-balance">
               Frequently Asked Questions by Parents
             </h2>
             <img 
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-wYwnclPB3Ewz92laD8BghCq1DTK1F9.png" 
               alt="Olive mascot"
-              className="h-12 w-12 object-contain"
+              className="h-12 w-12 object-contain animate-bounce-slow"
             />
           </div>
-          <Button className="mt-4 rounded-full bg-[#3D4F27] px-8 py-6 text-base text-white hover:bg-[#2C3A1C]">
+          <Button className="mt-4 rounded-full bg-[#3D4F27] px-8 py-6 text-base text-white transition-all duration-300 hover:bg-[#2C3A1C] hover:shadow-lg hover:scale-105">
             <Apple className="mr-2 h-5 w-5" />
             Download for iOS
           </Button>
@@ -64,10 +89,17 @@ export default function FAQ() {
             <AccordionItem
               key={index}
               value={`item-${index}`}
-              className="border-b border-[#e5e5e0] bg-transparent px-0 py-2"
+              className={`border-b border-[#e5e5e0] bg-transparent px-0 py-2 transition-all duration-500 ${
+                isVisible 
+                  ? "opacity-100 translate-y-0" 
+                  : "opacity-0 translate-y-4"
+              }`}
+              style={{ transitionDelay: `${(index + 1) * 100}ms` }}
             >
-              <AccordionTrigger className="py-5 text-left text-[#1a1a1a] hover:no-underline">
-                <span className="pr-4 text-base font-medium">{faq.question}</span>
+              <AccordionTrigger className="py-5 text-left text-[#1a1a1a] hover:no-underline group">
+                <span className="pr-4 text-base font-medium transition-colors group-hover:text-[#3D4F27]">
+                  {faq.question}
+                </span>
               </AccordionTrigger>
               <AccordionContent className="pb-5 text-[#6b6b6b] leading-relaxed">
                 {faq.answer}
